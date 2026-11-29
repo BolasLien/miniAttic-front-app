@@ -11,23 +11,22 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
 
       - name: Set up Node.js
-        uses: actions/setup-node@v2
+        uses: actions/setup-node@v4
         with:
-          node-version: '14'
+          node-version: '22'
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
+      # API 網址寫在 .env.production（https://miniattic-api.bolaslien.com）
       - name: Build project
-        env:
-          VUE_APP_API: ${{ secrets.VUE_APP_API }}
         run: npm run build
 
       - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v3
+        uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist
