@@ -37,6 +37,7 @@
             </b-form-group>
             <b-button type="submit">會員登入</b-button>
           </b-form>
+          <p class="small text-muted mt-3">示範帳號：demo@miniattic.test／密碼 demo1234（作品集示範站，不會真的出貨或收款）</p>
         </b-col>
       </b-row>
     </b-container>
